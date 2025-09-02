@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Personal Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="app-header" role="banner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🤖</span>
+        <h1>AI Personal Assistant</h1>
+      </div>
+      <div class="header-actions">
+        <button id="toggleViewBtn" class="btn" aria-pressed="false" aria-controls="calendarView dashboardView">Calendar</button>
+      </div>
+    </header>
+
+    <main id="main" class="app-main" role="main">
+      <section class="panel input-panel" aria-labelledby="inputPanelTitle">
+        <h2 id="inputPanelTitle">Interaction</h2>
+        <div class="interaction-row">
+          <div class="voice-controls" role="group" aria-label="Voice Controls">
+            <label for="voiceSelect">Voice</label>
+            <select id="voiceSelect" aria-label="Select voice"></select>
+            <button id="micBtn" class="btn" aria-pressed="false" aria-label="Start voice recognition">🎤 Start</button>
+          </div>
+          <form id="commandForm" class="command-form" aria-label="Manual command input">
+            <label class="visually-hidden" for="commandInput">Type a command</label>
+            <input id="commandInput" name="command" type="text" placeholder="Try: Add task buy groceries at 5 pm today" autocomplete="off" />
+            <button type="submit" class="btn primary">Send</button>
+          </form>
+        </div>
+        <div id="ackFeed" class="ack-feed" role="status" aria-live="polite" aria-atomic="false"></div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="taskFormTitle">
+        <h2 id="taskFormTitle">Task Manager</h2>
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <input type="hidden" id="taskId" />
+
+          <div class="field-group">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required placeholder="e.g., Buy groceries" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+            <div class="field-group">
+              <label for="time">Time</label>
+              <input id="time" name="time" type="time" required />
+            </div>
+            <div class="field-group">
+              <label for="priority">Priority</label>
+              <select id="priority" name="priority" aria-label="Priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="2" placeholder="Optional details"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="saveTaskBtn">Save Task</button>
+            <button type="button" class="btn" id="resetTaskBtn">Reset</button>
+            <button type="button" class="btn danger" id="clearAllBtn">Clear All Tasks</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="panel tasks-panel" aria-labelledby="dashboardTitle">
+        <h2 id="dashboardTitle">Today</h2>
+        <ul id="todayList" class="task-list" aria-label="Today's tasks"></ul>
+      </section>
+
+      <section id="calendarView" class="panel calendar-panel" aria-labelledby="calendarTitle" hidden>
+        <h2 id="calendarTitle">Calendar</h2>
+        <div id="calendarContainer" class="calendar-container" role="list" aria-label="All tasks by date"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <p>
+        Voice commands supported: "Add task ...", "Schedule ...", "Delete task ...",
+        "Edit task ...", "Reschedule ...", "Clear all tasks", "Check my tasks for today/tomorrow/[date]",
+        "Change voice to male/female".
+      </p>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+  </html>
+
